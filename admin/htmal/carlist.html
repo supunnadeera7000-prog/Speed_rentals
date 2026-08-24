@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarVista | Car Inventory</title>
+
+    <style>
+        /* ---------- Google Font ---------- */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1E40AF;
+            --primary-hover: #1E3A8A;
+            --primary-light: #DBEAFE;
+            --bg-body: #F1F5F9;
+            --bg-card: #FFFFFF;
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --text-muted: #94A3B8;
+            --border-color: #E2E8F0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --radius: 12px;
+            --radius-card: 16px;
+            --success: #22C55E;
+            --warning: #EAB308;
+            --danger: #EF4444;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, system-ui, sans-serif;
+            background: var(--bg-body);
+            min-height: 100vh;
+            padding: 0;
+            color: var(--text-primary);
+        }
+
+        /* ---------- Top Navigation Bar ---------- */
+        .admin-nav {
+            background: #0F172A;
+            border-bottom: 2px solid var(--primary);
+            padding: 0.75rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-md);
+        }
+
+        .admin-nav .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .admin-nav .brand h1 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: white;
+            letter-spacing: -0.5px;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .admin-nav .brand h1 span {
+            background: var(--primary);
+            font-size: 0.65rem;
+            padding: 2px 12px;
+            border-radius: 40px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .admin-nav .brand p {
+            font-size: 0.7rem;
+            color: #94A3B8;
+            margin: 0;
+            letter-spacing: 0.5px;
+        }
+
+        .admin-nav .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+            background: #1E293B;
+            padding: 0.3rem 0.6rem;
+            border-radius: 60px;
+            border: 1px solid #334155;
+        }
+
+        .admin-nav .nav-links a {
+            color: #CBD5E1;
+            text-decoration: none;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            transition: all 0.15s ease;
+        }
+
+        .admin-nav .nav-links a:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .admin-nav .nav-links a.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* ---------- Page Container ---------- */
+        .page-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 2rem 3rem;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .page-header p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-top: 4px;
+        }
+
+        /* ============================================================
+           FILTER SECTION
+           ============================================================ */
+        .filter-section {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.8rem;
+            padding: 0.8rem 1.2rem;
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            align-items: center;
+        }
+
+        .filter-section .filter-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+            margin-right: 0.5rem;
+        }
+
+        .filter-btn {
+            padding: 0.35rem 1.2rem;
+            border-radius: 40px;
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-card);
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-family: inherit;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .filter-btn.active:hover {
+            background: var(--primary-hover);
+        }
+
+        .filter-count {
+            margin-left: auto;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            background: #F1F5F9;
+            padding: 0.15rem 0.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+        }
+
+        /* ---------- Car Grid ---------- */
+        .car-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.8rem;
+        }
+
+        /* ---------- Car Card ---------- */
+        .car-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .car-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+            border-color: var(--primary-light);
+        }
+
+        /* --- Status Badge (top-right corner) --- */
+        .car-card .status-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            z-index: 10;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .car-card .status-badge.available {
+            background: #DCFCE7;
+            color: #166534;
+        }
+
+        .car-card .status-badge.repair {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+
+        /* --- Card is in repair mode --- */
+        .car-card.repair-mode {
+            opacity: 0.6;
+            border-color: #FEE2E2;
+        }
+
+        .car-card.repair-mode .thumbnail {
+            filter: grayscale(0.8);
+        }
+
+        .car-card .thumbnail {
+            height: 200px;
+            background: #E2E8F0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .car-card .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .car-card:hover .thumbnail img {
+            transform: scale(1.03);
+        }
+
+        .car-card .thumbnail .placeholder {
+            font-size: 3rem;
+            opacity: 0.5;
+            color: var(--text-muted);
+        }
+
+        .car-card .card-body {
+            padding: 1.2rem 1.2rem 0.8rem;
+        }
+
+        .car-card .name-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .car-card .car-name {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--text-primary);
+        }
+
+        .car-card .brand-tag {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 0.15rem 0.9rem;
+            border-radius: 40px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .car-card .specs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 0.6rem 0 0.8rem;
+        }
+
+        .car-card .spec-badge {
+            background: #F1F5F9;
+            padding: 0.2rem 0.9rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .car-card .price-section {
+            border-top: 1px solid var(--border-color);
+            padding-top: 0.7rem;
+            margin-top: 0.2rem;
+        }
+
+        .car-card .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .car-card .price-main {
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--primary);
+        }
+
+        .car-card .year-badge {
+            background: #F1F5F9;
+            padding: 0.15rem 0.9rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        /* ---------- Vehicle Number Display ---------- */
+        .car-card .vehicle-number-section {
+            margin-top: 8px;
+            padding-top: 6px;
+            border-top: 1px dashed var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .car-card .vehicle-number-section .label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .car-card .vehicle-number-section .number {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 0.1rem 0.8rem;
+            border-radius: 40px;
+            letter-spacing: 0.5px;
+        }
+
+        .car-card .card-actions {
+            display: flex;
+            gap: 10px;
+            padding: 0.8rem 1.2rem 1.2rem;
+            background: #FAFBFC;
+            border-top: 1px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+
+        .car-card .btn-edit,
+        .car-card .btn-delete,
+        .car-card .btn-repair {
+            flex: 1;
+            min-width: 80px;
+            border: none;
+            padding: 0.5rem 0;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            font-family: inherit;
+        }
+
+        .car-card .btn-edit {
+            background: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid transparent;
+        }
+
+        .car-card .btn-edit:hover {
+            background: #BFDBFE;
+            transform: scale(0.97);
+        }
+
+        .car-card .btn-delete {
+            background: #FEE2E2;
+            color: #DC2626;
+            border: 1px solid transparent;
+        }
+
+        .car-card .btn-delete:hover {
+            background: #FECACA;
+            transform: scale(0.97);
+        }
+
+        .car-card .btn-repair {
+            background: #FEF3C7;
+            color: #92400E;
+            border: 1px solid transparent;
+        }
+
+        .car-card .btn-repair:hover {
+            background: #FDE68A;
+            transform: scale(0.97);
+        }
+
+        .car-card .btn-repair.repair-active {
+            background: #DCFCE7;
+            color: #166534;
+        }
+
+        .car-card .btn-repair.repair-active:hover {
+            background: #BBF7D0;
+        }
+
+        /* ---------- Empty State ---------- */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-muted);
+            background: var(--bg-card);
+            border-radius: var(--radius-card);
+            border: 2px dashed var(--border-color);
+        }
+
+        .empty-state .big-icon {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ---------- Edit Modal ---------- */
+        .edit-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .edit-modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .edit-modal-box {
+            background: var(--bg-card);
+            border-radius: var(--radius-card);
+            padding: 2rem 2.5rem;
+            max-width: 550px;
+            width: 95%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .edit-modal-overlay.active .edit-modal-box {
+            transform: scale(1);
+        }
+
+        .edit-modal-box .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .edit-modal-box .modal-header h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .edit-modal-box .modal-close {
+            background: #F1F5F9;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.15s ease;
+            font-family: inherit;
+        }
+
+        .edit-modal-box .modal-close:hover {
+            background: #E2E8F0;
+        }
+
+        .edit-modal-box .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .edit-modal-box .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            letter-spacing: 0.3px;
+            margin-bottom: 0.3rem;
+        }
+
+        .edit-modal-box .form-group input,
+        .edit-modal-box .form-group select {
+            width: 100%;
+            padding: 0.6rem 0.8rem;
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius);
+            font-size: 0.85rem;
+            font-family: inherit;
+            outline: none;
+            transition: 0.15s ease;
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+
+        .edit-modal-box .form-group input:focus,
+        .edit-modal-box .form-group select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.12);
+        }
+
+        .edit-modal-box .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .edit-modal-box .modal-actions {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .edit-modal-box .modal-actions button {
+            flex: 1;
+            padding: 0.6rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            border: none;
+            transition: 0.15s ease;
+            font-family: inherit;
+        }
+
+        .edit-modal-box .btn-save {
+            background: var(--primary);
+            color: white;
+        }
+
+        .edit-modal-box .btn-save:hover {
+            background: var(--primary-hover);
+        }
+
+        .edit-modal-box .btn-cancel-edit {
+            background: #F1F5F9;
+            color: var(--text-secondary);
+        }
+
+        .edit-modal-box .btn-cancel-edit:hover {
+            background: #E2E8F0;
+        }
+
+        /* ---------- Repair Modal ---------- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-box {
+            background: var(--bg-card);
+            border-radius: var(--radius-card);
+            padding: 2rem 2.5rem;
+            max-width: 440px;
+            width: 90%;
+            box-shadow: var(--shadow-lg);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-box {
+            transform: scale(1);
+        }
+
+        .modal-box .modal-icon {
+            font-size: 3rem;
+            text-align: center;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-box h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 0.3rem;
+        }
+
+        .modal-box p {
+            color: var(--text-secondary);
+            text-align: center;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-box .modal-actions {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .modal-box .modal-actions button {
+            flex: 1;
+            padding: 0.6rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            border: none;
+            transition: 0.15s ease;
+            font-family: inherit;
+        }
+
+        .modal-box .btn-confirm {
+            background: var(--warning);
+            color: #78350F;
+        }
+
+        .modal-box .btn-confirm:hover {
+            background: #D97706;
+            color: white;
+        }
+
+        .modal-box .btn-cancel {
+            background: #F1F5F9;
+            color: var(--text-secondary);
+        }
+
+        .modal-box .btn-cancel:hover {
+            background: #E2E8F0;
+        }
+
+        /* ---------- Toast ---------- */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--text-primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--radius);
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(120px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 1000;
+            max-width: 90vw;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success { border-left: 4px solid #22C55E; }
+        .toast.error { border-left: 4px solid #EF4444; }
+        .toast.warning { border-left: 4px solid #EAB308; }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 640px) {
+            .admin-nav {
+                padding: 0.6rem 1rem;
+            }
+            .admin-nav .nav-container {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.5rem;
+            }
+            .admin-nav .nav-links {
+                border-radius: 12px;
+                padding: 0.3rem;
+                justify-content: center;
+                gap: 0.1rem;
+            }
+            .admin-nav .nav-links a {
+                font-size: 0.7rem;
+                padding: 4px 10px;
+            }
+            .page-container {
+                padding: 1rem;
+            }
+            .car-grid {
+                grid-template-columns: 1fr;
+            }
+            .page-header h2 {
+                font-size: 1.4rem;
+            }
+            .car-card .card-actions {
+                flex-direction: column;
+            }
+            .modal-box {
+                padding: 1.5rem;
+            }
+            .filter-section {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.5rem;
+                padding: 0.8rem 1rem;
+            }
+            .filter-section .filter-label {
+                margin-right: 0;
+            }
+            .filter-btn {
+                text-align: center;
+                padding: 0.4rem 0.8rem;
+                font-size: 0.7rem;
+            }
+            .filter-count {
+                margin-left: 0;
+                text-align: center;
+            }
+            .edit-modal-box {
+                padding: 1.2rem;
+            }
+            .edit-modal-box .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+    TOP NAVIGATION
+    ============================================================ -->
+    <nav class="admin-nav">
+        <div class="nav-container">
+            <div class="brand">
+                <h1>🚗 SpeedRentalS <span>Admin</span></h1>
+                <p>Fleet Management · Full Control</p>
+            </div>
+            <div class="nav-links">
+                <a href="lg.html">ADD CAR</a>
+                <a href="price.html">PRICES</a>
+                <a href="carlist.html" class="active">CAR LIST</a>
+                <a href="booking.html">BOOKING</a>
+                <a href="user.html">USERS</a>
+                <a href="index.html">LOG OUT</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+    PAGE CONTENT
+    ============================================================ -->
+    <div class="page-container">
+        <div class="page-header">
+            <h2>🚗 All Vehicles</h2>
+            <p>Manage your fleet — view, edit, remove, or mark for repair</p>
+        </div>
+
+        <!-- FILTER SECTION -->
+        <div class="filter-section" id="filterSection">
+            <span class="filter-label">🔍 Filter:</span>
+            <button class="filter-btn active" data-filter="all">📋 All</button>
+            <button class="filter-btn" data-filter="active">✅ Active</button>
+            <button class="filter-btn" data-filter="repair">🔧 Repair</button>
+            <span class="filter-count" id="filterCount">0 vehicles</span>
+        </div>
+
+        <!-- Car Grid -->
+        <div id="carList" class="car-grid">
+            <div class="empty-state">
+                <span class="big-icon">⏳</span>
+                Loading cars...
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    EDIT MODAL
+    ============================================================ -->
+    <div class="edit-modal-overlay" id="editModal">
+        <div class="edit-modal-box">
+            <div class="modal-header">
+                <h3>✏️ Edit Vehicle</h3>
+                <button class="modal-close" id="closeEditModal">✕</button>
+            </div>
+            <form id="editForm">
+                <input type="hidden" id="editDocId">
+                
+                <div class="form-group">
+                    <label>Car Name</label>
+                    <input type="text" id="editCarName" placeholder="Enter car name">
+                </div>
+
+                <div class="form-group">
+                    <label>Brand</label>
+                    <input type="text" id="editBrand" placeholder="Enter brand">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Car Type</label>
+                        <select id="editCarType">
+                            <option value="SUV">SUV</option>
+                            <option value="Sedan">Sedan</option>
+                            <option value="Coupe">Coupe</option>
+                            <option value="Hatchback">Hatchback</option>
+                            <option value="Convertible">Convertible</option>
+                            <option value="Pickup_Truck">Pickup Truck</option>
+                            <option value="Station_Wagon">Station Wagon</option>
+                            <option value="Electric">Electric</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Year</label>
+                        <input type="text" id="editYear" placeholder="e.g. 2020">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Fuel Type</label>
+                        <select id="editFuelType">
+                            <option value="Petrol">Petrol</option>
+                            <option value="Diesel">Diesel</option>
+                            <option value="Electric">Electric</option>
+                            <option value="Hybrid">Hybrid</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Gear Type</label>
+                        <select id="editGearType">
+                            <option value="Auto">Auto</option>
+                            <option value="Manual">Manual</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Price (LKR)</label>
+                        <input type="number" id="editPrice" placeholder="Enter price">
+                    </div>
+                    <div class="form-group">
+                        <label>Vehicle Number</label>
+                        <input type="text" id="editVehicleNumber" placeholder="e.g. CAB-1234">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Image URL</label>
+                    <input type="text" id="editImageURL" placeholder="Enter image URL">
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel-edit" id="cancelEditBtn">Cancel</button>
+                    <button type="submit" class="btn-save">💾 Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    REPAIR CONFIRMATION MODAL
+    ============================================================ -->
+    <div class="modal-overlay" id="repairModal">
+        <div class="modal-box">
+            <span class="modal-icon">🔧</span>
+            <h3 id="modalTitle">Mark for Repair?</h3>
+            <p id="modalDesc">This vehicle will be hidden from the app until repair is completed.</p>
+            <div class="modal-actions">
+                <button class="btn-cancel" id="modalCancel">Cancel</button>
+                <button class="btn-confirm" id="modalConfirm">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    TOAST
+    ============================================================ -->
+    <div class="toast" id="toast">
+        <span id="toastMessage">Action completed</span>
+    </div>
+
+    <!-- ============================================================
+    FIREBASE + LOGIC
+    ============================================================ -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-analytics.js";
+        import {
+            getFirestore,
+            collection,
+            getDocs,
+            getDoc,
+            deleteDoc,
+            doc,
+            updateDoc,
+            query,
+            orderBy
+        } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
+
+        // Firebase config
+        const firebaseConfig = {
+            apiKey: "AIzaSyDz9IWgyWveuKAXwwu_e94zozt-XhKdIWU",
+            authDomain: "car-rentals-29f85.firebaseapp.com",
+            projectId: "car-rentals-29f85",
+            storageBucket: "car-rentals-29f85.firebasestorage.app",
+            messagingSenderId: "342320781608",
+            appId: "1:342320781608:web:823f3bf0d330cc6ef4981d",
+            measurementId: "G-YB6NR05BPW"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        const db = getFirestore(app);
+
+        // ─── DOM Refs ──────────────────────────────────────────────
+        const carList = document.getElementById('carList');
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toastMessage');
+        const modal = document.getElementById('repairModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDesc = document.getElementById('modalDesc');
+        const modalConfirm = document.getElementById('modalConfirm');
+        const modalCancel = document.getElementById('modalCancel');
+        const filterCount = document.getElementById('filterCount');
+
+        // Edit Modal Refs
+        const editModal = document.getElementById('editModal');
+        const closeEditModal = document.getElementById('closeEditModal');
+        const cancelEditBtn = document.getElementById('cancelEditBtn');
+        const editForm = document.getElementById('editForm');
+        const editDocId = document.getElementById('editDocId');
+        const editCarName = document.getElementById('editCarName');
+        const editBrand = document.getElementById('editBrand');
+        const editCarType = document.getElementById('editCarType');
+        const editYear = document.getElementById('editYear');
+        const editFuelType = document.getElementById('editFuelType');
+        const editGearType = document.getElementById('editGearType');
+        const editPrice = document.getElementById('editPrice');
+        const editVehicleNumber = document.getElementById('editVehicleNumber');
+        const editImageURL = document.getElementById('editImageURL');
+
+        // ─── Filter State ──────────────────────────────────────────
+        let currentFilter = 'all';
+        let currentEditDocId = null;
+
+        // ─── Toast ──────────────────────────────────────────────────
+        let toastTimeout = null;
+
+        function showToast(msg, type = 'success') {
+            toast.className = 'toast ' + type;
+            toastMsg.textContent = msg;
+            void toast.offsetWidth;
+            toast.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // ─── Edit Modal Functions ──────────────────────────────────
+        function openEditModal(carData) {
+            currentEditDocId = carData.id;
+            editDocId.value = carData.id;
+            editCarName.value = carData.CarName || carData.carName || '';
+            editBrand.value = carData.Brand || carData.brand || '';
+            editCarType.value = carData.CarType || carData.carType || 'SUV';
+            editYear.value = carData.Year || carData.year || '';
+            editFuelType.value = carData.FuelType || carData.fuelType || 'Petrol';
+            editGearType.value = carData.GearType || carData.gearType || 'Auto';
+            editPrice.value = carData.Price || carData.price || '';
+            editVehicleNumber.value = carData.VehicleNumber || carData.vehicleNumber || '';
+            editImageURL.value = carData.ImageURL || carData.ImageUrl || carData.imageUrl || '';
+            
+            editModal.classList.add('active');
+        }
+
+        function closeEditModalFn() {
+            editModal.classList.remove('active');
+            currentEditDocId = null;
+            editForm.reset();
+        }
+
+        closeEditModal.addEventListener('click', closeEditModalFn);
+        cancelEditBtn.addEventListener('click', closeEditModalFn);
+        editModal.addEventListener('click', (e) => {
+            if (e.target === editModal) closeEditModalFn();
+        });
+
+        // ─── Save Edit ─────────────────────────────────────────────
+        editForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (!currentEditDocId) {
+                showToast('No vehicle selected for editing', 'error');
+                return;
+            }
+
+            const updatedData = {
+                CarName: editCarName.value.trim(),
+                Brand: editBrand.value.trim(),
+                CarType: editCarType.value,
+                Year: editYear.value.trim(),
+                FuelType: editFuelType.value,
+                GearType: editGearType.value,
+                Price: parseFloat(editPrice.value) || 0,
+                VehicleNumber: editVehicleNumber.value.trim(),
+                ImageURL: editImageURL.value.trim(),
+                updatedAt: new Date()
+            };
+
+            try {
+                await updateDoc(doc(db, "Addcar", currentEditDocId), updatedData);
+                showToast('✅ Vehicle updated successfully!', 'success');
+                closeEditModalFn();
+                loadCars(currentFilter);
+            } catch (error) {
+                console.error('Error updating vehicle:', error);
+                showToast('❌ Error updating vehicle: ' + error.message, 'error');
+            }
+        });
+
+        // ─── Repair Modal ──────────────────────────────────────────
+        function openRepairModalFn(docId, currentStatus, carName) {
+            pendingRepairDocId = docId;
+            pendingRepairCurrentStatus = currentStatus;
+
+            if (currentStatus === true) {
+                modalTitle.textContent = '✅ Mark as Available?';
+                modalDesc.textContent = `"${carName}" will be visible in the app again.`;
+                modalConfirm.textContent = '✅ Make Available';
+                modalConfirm.className = 'btn-confirm';
+                modalConfirm.style.background = '#22C55E';
+                modalConfirm.style.color = 'white';
+            } else {
+                modalTitle.textContent = '🔧 Mark for Repair?';
+                modalDesc.textContent = `"${carName}" will be hidden from the app until repair is completed.`;
+                modalConfirm.textContent = '🔧 Mark Repair';
+                modalConfirm.className = 'btn-confirm';
+                modalConfirm.style.background = '#EAB308';
+                modalConfirm.style.color = '#78350F';
+            }
+
+            modal.classList.add('active');
+        }
+
+        function closeRepairModal() {
+            modal.classList.remove('active');
+            pendingRepairDocId = null;
+            pendingRepairCurrentStatus = false;
+        }
+
+        modalCancel.addEventListener('click', closeRepairModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeRepairModal();
+        });
+
+        let pendingRepairDocId = null;
+        let pendingRepairCurrentStatus = false;
+
+        // ─── Toggle Repair Status ──────────────────────────────────
+        async function toggleRepairStatus(docId, currentStatus) {
+            const newStatus = !currentStatus;
+
+            try {
+                await updateDoc(doc(db, "Addcar", docId), {
+                    isRepair: newStatus,
+                    updatedAt: new Date()
+                });
+
+                const statusText = newStatus ? 'marked for repair 🔧' : 'made available ✅';
+                showToast(`✅ Vehicle ${statusText}`, 'success');
+                loadCars(currentFilter);
+
+            } catch (error) {
+                console.error('Error updating repair status:', error);
+                showToast('❌ Failed to update status: ' + error.message, 'error');
+            }
+        }
+
+        modalConfirm.addEventListener('click', async () => {
+            if (pendingRepairDocId !== null) {
+                await toggleRepairStatus(pendingRepairDocId, pendingRepairCurrentStatus);
+                closeRepairModal();
+            }
+        });
+
+        // ─── Load Cars ──────────────────────────────────────────────
+        async function loadCars(filter = 'all') {
+            carList.innerHTML = `
+                <div class="empty-state">
+                    <span class="big-icon">⏳</span>
+                    Loading cars...
+                </div>
+            `;
+
+            try {
+                const q = query(collection(db, "Addcar"), orderBy("CreatedAt", "desc"));
+                const querySnapshot = await getDocs(q);
+
+                let allCars = [];
+                querySnapshot.forEach((docSnap) => {
+                    const data = docSnap.data();
+                    allCars.push({
+                        id: docSnap.id,
+                        ...data
+                    });
+                });
+
+                let filteredCars = allCars;
+
+                if (filter === 'active') {
+                    filteredCars = allCars.filter(car => car.isRepair !== true);
+                } else if (filter === 'repair') {
+                    filteredCars = allCars.filter(car => car.isRepair === true);
+                }
+
+                filterCount.textContent = `${filteredCars.length} vehicle${filteredCars.length !== 1 ? 's' : ''}`;
+
+                if (filteredCars.length === 0) {
+                    let emptyMsg = '';
+                    if (filter === 'all') {
+                        emptyMsg = 'No cars found. <br><small>Add your first car using the "ADD CAR" page.</small>';
+                    } else if (filter === 'active') {
+                        emptyMsg = 'No active vehicles available.';
+                    } else if (filter === 'repair') {
+                        emptyMsg = 'No vehicles currently in repair.';
+                    }
+                    carList.innerHTML = `
+                        <div class="empty-state">
+                            <span class="big-icon">🚗</span>
+                            ${emptyMsg}
+                        </div>
+                    `;
+                    return;
+                }
+
+                carList.innerHTML = '';
+
+                filteredCars.forEach((car) => {
+                    const docId = car.id;
+                    const isRepair = car.isRepair === true;
+
+                    const carName = car.CarName || car.carName || 'Unknown Car';
+                    const brand = car.Brand || car.brand || 'Unknown Brand';
+                    const year = car.Year || car.year || 'N/A';
+                    const carType = car.CarType || car.carType || 'N/A';
+                    const fuelType = car.FuelType || car.fuelType || 'N/A';
+                    const gearType = car.GearType || car.gearType || 'N/A';
+                    const price = car.Price || car.price || 0;
+                    const imageUrl = car.ImageURL || car.ImageUrl || car.imageUrl || '';
+                    const vehicleNumber = car.VehicleNumber || car.vehicleNumber || 'N/A';
+
+                    const formattedPrice = new Intl.NumberFormat('en-US', {
+                        style: 'currency',
+                        currency: 'LKR',
+                        minimumFractionDigits: 0,
+                        maximumFractionDigits: 0
+                    }).format(price).replace('LKR', 'Rs.');
+
+                    const card = document.createElement('div');
+                    card.className = 'car-card' + (isRepair ? ' repair-mode' : '');
+                    card.id = `car-${docId}`;
+
+                    const statusBadge = isRepair ?
+                        '<span class="status-badge repair">🔧 Under Repair</span>' :
+                        '<span class="status-badge available">✅ Available</span>';
+
+                    const repairBtnText = isRepair ? '✅ Make Available' : '🔧 Mark Repair';
+                    const repairBtnClass = isRepair ? 'btn-repair repair-active' : 'btn-repair';
+
+                    let thumbnailHTML = '';
+                    if (imageUrl && imageUrl.trim() !== '') {
+                        thumbnailHTML = `
+                            <img src="${imageUrl}" alt="${carName}" 
+                                 onerror="this.onerror=null; this.parentElement.innerHTML = '<span class=\\'placeholder\\'>🚗</span>'">
+                        `;
+                    } else {
+                        thumbnailHTML = `<span class="placeholder">🚗</span>`;
+                    }
+
+                    card.innerHTML = `
+                        <div class="thumbnail">
+                            ${thumbnailHTML}
+                            ${statusBadge}
+                        </div>
+                        <div class="card-body">
+                            <div class="name-row">
+                                <span class="car-name">${carName}</span>
+                                <span class="brand-tag">${brand}</span>
+                            </div>
+                            <div class="specs">
+                                <span class="spec-badge">📌 ${carType}</span>
+                                <span class="spec-badge">⛽ ${fuelType}</span>
+                                <span class="spec-badge">⚙️ ${gearType}</span>
+                            </div>
+                            <div class="price-section">
+                                <div class="price-row">
+                                    <span class="price-main">${formattedPrice}</span>
+                                    <span class="year-badge">📅 ${year}</span>
+                                </div>
+                            </div>
+                            <!-- Vehicle Number Display -->
+                            <div class="vehicle-number-section">
+                                <span class="label">🔢 Vehicle No:</span>
+                                <span class="number">${vehicleNumber}</span>
+                            </div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn-edit" onclick="window.openEdit('${docId}')">✏️ Edit</button>
+                            <button class="${repairBtnClass}" onclick="window.openRepair('${docId}', ${isRepair}, '${carName}')">
+                                ${repairBtnText}
+                            </button>
+                            <button class="btn-delete" onclick="window.deleteCar('${docId}')">🗑️ Delete</button>
+                        </div>
+                    `;
+
+                    carList.appendChild(card);
+                });
+
+            } catch (error) {
+                console.error('Error loading cars: ', error);
+                carList.innerHTML = `
+                    <div class="empty-state" style="border-color:#DC2626; color:#DC2626;">
+                        <span class="big-icon">❌</span>
+                        Error loading cars: ${error.message}
+                    </div>
+                `;
+            }
+        }
+
+        // ─── Global Functions ──────────────────────────────────────
+        window.openEdit = function(docId) {
+            const docRef = doc(db, "Addcar", docId);
+            getDoc(docRef).then((docSnap) => {
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    data.id = docId;
+                    openEditModal(data);
+                } else {
+                    showToast('Vehicle not found', 'error');
+                }
+            }).catch((error) => {
+                console.error('Error fetching vehicle:', error);
+                showToast('Error loading vehicle data', 'error');
+            });
+        };
+
+        window.openRepair = function(docId, currentStatus, carName) {
+            openRepairModalFn(docId, currentStatus, carName);
+        };
+
+        window.deleteCar = async function(docId) {
+            if (!confirm('Are you sure you want to delete this car permanently?')) return;
+
+            try {
+                await deleteDoc(doc(db, "Addcar", docId));
+                showToast('✅ Car deleted successfully!', 'success');
+
+                const card = document.getElementById(`car-${docId}`);
+                if (card) {
+                    card.style.transition = 'all 0.25s ease';
+                    card.style.opacity = '0';
+                    card.style.transform = 'scale(0.9)';
+                    setTimeout(() => {
+                        loadCars(currentFilter);
+                    }, 300);
+                }
+            } catch (error) {
+                console.error('Error deleting car: ', error);
+                showToast('❌ Error deleting car: ' + error.message, 'error');
+            }
+        };
+
+        // ─── Filter Buttons ──────────────────────────────────────────
+        const filterButtons = document.querySelectorAll('.filter-btn');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentFilter = this.dataset.filter;
+                loadCars(currentFilter);
+            });
+        });
+
+        // ─── Initial load ──────────────────────────────────────────
+        loadCars('all');
+
+        setInterval(() => {
+            loadCars(currentFilter);
+        }, 30000);
+
+        console.log('✅ Car Inventory with Edit Modal ready!');
+        console.log('📌 Current filter:', currentFilter);
+    </script>
+
+</body>
+</html>

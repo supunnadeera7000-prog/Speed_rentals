@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Rentals | Admin</title>
+
+    <!-- =============================================
+    PROFESSIONAL BASIC THEME (Internal CSS)
+    Copy this <style> block to ALL your admin pages
+    ============================================= -->
+    <style>
+        /* ---------- Google Font ---------- */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Professional Corporate Colors */
+            --primary: #1E40AF;       /* Deep Corporate Blue */
+            --primary-hover: #1E3A8A;
+            --primary-light: #DBEAFE;
+            --bg-body: #F1F5F9;       /* Soft Gray */
+            --bg-card: #FFFFFF;
+            --text-primary: #0F172A;  /* Slate 900 */
+            --text-secondary: #475569;/* Slate 600 */
+            --text-muted: #94A3B8;    /* Slate 400 */
+            --border-color: #E2E8F0;  /* Slate 200 */
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --radius: 12px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, system-ui, sans-serif;
+            background: var(--bg-body);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        /* ---------- Main Card ---------- */
+        .admin-card {
+            max-width: 420px;
+            width: 100%;
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            transition: box-shadow 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .admin-card:hover {
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        /* ---------- Header ---------- */
+        .brand-header {
+            padding: 2rem 2rem 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            background: #F8FAFC;
+        }
+
+        .admin-icon {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            width: 56px;
+            height: 56px;
+            line-height: 56px;
+            border-radius: 60px;
+            font-size: 1.6rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .brand-header h1 {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            letter-spacing: -0.025em;
+        }
+
+        .brand-header h1 span {
+            font-weight: 500;
+            font-size: 0.75rem;
+            background: var(--primary);
+            color: white;
+            padding: 2px 12px;
+            border-radius: 40px;
+            margin-left: 6px;
+            vertical-align: middle;
+            letter-spacing: 0.3px;
+        }
+
+        .tagline {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            margin-top: 4px;
+            font-weight: 400;
+        }
+
+        /* ---------- Form Section ---------- */
+        .admin-form-section {
+            padding: 2rem 2rem 2rem 2rem;
+        }
+
+        /* ---------- Input Groups ---------- */
+        .input-group {
+            margin-bottom: 1.25rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-secondary);
+            margin-bottom: 0.4rem;
+        }
+
+        .input-field {
+            display: flex;
+            align-items: center;
+            background: var(--bg-card);
+            border-radius: 8px;
+            border: 1.5px solid var(--border-color);
+            transition: all 0.15s ease;
+            padding: 0 0.75rem;
+        }
+
+        .input-field:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.15);
+        }
+
+        .input-symbol {
+            font-size: 1rem;
+            margin-right: 0.6rem;
+            opacity: 0.5;
+            color: var(--text-secondary);
+        }
+
+        .input-field:focus-within .input-symbol {
+            opacity: 0.8;
+            color: var(--primary);
+        }
+
+        .input-field input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            padding: 0.75rem 0;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            outline: none;
+        }
+
+        .input-field input::placeholder {
+            color: var(--text-muted);
+            font-weight: 400;
+            font-size: 0.85rem;
+        }
+
+        /* ---------- Options Row ---------- */
+        .admin-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0.25rem 0 1.5rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        .checkbox input {
+            accent-color: var(--primary);
+            width: 0.9rem;
+            height: 0.9rem;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .help-link {
+            font-size: 0.8rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.15s;
+        }
+
+        .help-link:hover {
+            color: var(--primary-hover);
+            text-decoration: underline;
+        }
+
+        /* ---------- Primary Button ---------- */
+        .btn-primary {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.02em;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(30, 64, 175, 0.25);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0px);
+            box-shadow: none;
+        }
+
+        /* ---------- Footer / Membership ---------- */
+        .membership-row {
+            margin-top: 1.5rem;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.25rem;
+        }
+
+        .membership-text {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .membership-text a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .membership-text a:hover {
+            color: var(--primary-hover);
+            text-decoration: underline;
+        }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 480px) {
+            .admin-card {
+                max-width: 100%;
+            }
+            .brand-header {
+                padding: 1.5rem 1.5rem 1rem;
+            }
+            .brand-header h1 {
+                font-size: 1.25rem;
+            }
+            .admin-form-section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== LOGIN CARD ========== -->
+    <div class="admin-card">
+
+        <!-- Header -->
+        <div class="brand-header">
+            <div class="admin-icon">👨‍💼</div>
+            <h1>Car Rentals <span>Admin</span></h1>
+            <div class="tagline">Manage fleet & bookings securely</div>
+        </div>
+
+        <!-- Form -->
+        <div class="admin-form-section">
+
+            <!-- Email -->
+            <div class="input-group">
+                <label for="memberEmail">Email / Username</label>
+                <div class="input-field">
+                    <span class="input-symbol">📧</span>
+                    <input type="email" id="memberEmail" placeholder="admin@carrentals.com" autocomplete="email">
+                </div>
+            </div>
+
+            <!-- Password -->
+            <div class="input-group">
+                <label for="memberPwd">Password</label>
+                <div class="input-field">
+                    <span class="input-symbol">🔑</span>
+                    <input type="password" id="memberPwd" placeholder="Enter your password" autocomplete="current-password">
+                </div>
+            </div>
+
+            <!-- Options -->
+            <div class="admin-options">
+                <label class="checkbox">
+                    <input type="checkbox"> Remember me
+                </label>
+                <a href="#" class="help-link">Forgot password?</a>
+            </div>
+
+            <!-- Button -->
+            <button onclick="login()" class="btn-primary">
+                Sign In →
+            </button>
+
+            <!-- Footer -->
+            <div class="membership-row">
+                <div class="membership-text">
+                    Don't have access? <a href="#">Contact IT</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ========== FIREBASE CONFIG (Your existing code) ========== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-analytics.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDz9IWgyWveuKAXwwu_e94zozt-XhKdIWU",
+            authDomain: "car-rentals-29f85.firebaseapp.com",
+            projectId: "car-rentals-29f85",
+            storageBucket: "car-rentals-29f85.firebasestorage.app",
+            messagingSenderId: "342320781608",
+            appId: "1:342320781608:web:823f3bf0d330cc6ef4981d",
+            measurementId: "G-YB6NR05BPW"
+        };
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+    </script>
+
+    <!-- ========== LOGIN LOGIC ========== -->
+    <script>
+        function login() {
+            let password = document.getElementById("memberPwd").value;
+            let email = document.getElementById("memberEmail").value;
+
+            if (password === "admin" && email === "Admin") {
+                window.location.href = "lg.html";
+            } else {
+                alert("Invalid credentials. Please try again.");
+                console.log("Login Unsuccessful");
+            }
+        }
+    </script>
+
+</body>
+</html>

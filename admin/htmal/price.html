@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <title>Car Rate Manager · Admin</title>
+
+    <!-- ============================================================
+    PROFESSIONAL BASIC THEME (same as other admin pages)
+    ============================================================ -->
+    <style>
+        /* ---------- Google Font ---------- */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1E40AF;
+            --primary-hover: #1E3A8A;
+            --primary-light: #DBEAFE;
+            --bg-body: #F1F5F9;
+            --bg-card: #FFFFFF;
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --text-muted: #94A3B8;
+            --border-color: #E2E8F0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --radius: 12px;
+            --radius-card: 16px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, system-ui, sans-serif;
+            background: var(--bg-body);
+            min-height: 100vh;
+            color: var(--text-primary);
+            padding: 0;
+        }
+
+        /* ---------- Top Navigation (same as other pages) ---------- */
+        .admin-nav {
+            background: #0F172A;
+            border-bottom: 2px solid var(--primary);
+            padding: 0.75rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-md);
+        }
+
+        .admin-nav .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .admin-nav .brand h1 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: white;
+            letter-spacing: -0.5px;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .admin-nav .brand h1 span {
+            background: var(--primary);
+            font-size: 0.65rem;
+            padding: 2px 12px;
+            border-radius: 40px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .admin-nav .brand p {
+            font-size: 0.7rem;
+            color: #94A3B8;
+            margin: 0;
+            letter-spacing: 0.5px;
+        }
+
+        .admin-nav .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+            background: #1E293B;
+            padding: 0.3rem 0.6rem;
+            border-radius: 60px;
+            border: 1px solid #334155;
+        }
+
+        .admin-nav .nav-links a {
+            color: #CBD5E1;
+            text-decoration: none;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            transition: all 0.15s ease;
+        }
+
+        .admin-nav .nav-links a:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .admin-nav .nav-links a.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* ---------- Page Container ---------- */
+        .page-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 2rem 3rem;
+        }
+
+        /* ---------- Page Header ---------- */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .page-header .title h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .page-header .title p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 2px;
+        }
+
+        .page-header .status-badge {
+            background: var(--bg-card);
+            padding: 0.4rem 1.2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: var(--primary);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #22C55E;
+        }
+
+        .status-dot.saving {
+            background: #EAB308;
+            animation: pulse 0.8s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.4; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1.1); }
+        }
+
+        /* ---------- Table Wrapper ---------- */
+        .table-wrapper {
+            background: var(--bg-card);
+            border-radius: var(--radius-card);
+            overflow-x: auto;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .rate-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            min-width: 600px;
+        }
+
+        .rate-table th {
+            background: #F8FAFC;
+            padding: 1rem 1.2rem;
+            text-align: left;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .rate-table td {
+            padding: 0.9rem 1.2rem;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+
+        .rate-table tr:hover {
+            background: #FAFBFC;
+        }
+
+        .car-type-badge {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+
+        .rate-table .input-field {
+            width: 100%;
+            max-width: 160px;
+            padding: 0.5rem 0.8rem;
+            border: 1.5px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-family: inherit;
+            transition: all 0.15s ease;
+            background: white;
+            color: var(--text-primary);
+        }
+
+        .rate-table .input-field:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.12);
+        }
+
+        .rate-table .input-field:disabled {
+            background: #F1F5F9;
+            cursor: not-allowed;
+        }
+
+        .btn-update {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.45rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-family: inherit;
+            white-space: nowrap;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-update:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-update:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .btn-update.saved {
+            background: #22C55E;
+        }
+
+        /* ---------- Action Footer ---------- */
+        .action-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            border: 1.5px solid var(--border-color);
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-family: inherit;
+        }
+
+        .btn-secondary:hover {
+            background: #F1F5F9;
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* ---------- Info Note ---------- */
+        .info-note {
+            background: #F8FAFC;
+            border-left: 4px solid var(--primary);
+            padding: 0.8rem 1.2rem;
+            border-radius: var(--radius);
+            margin-top: 1.5rem;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .info-note code {
+            background: var(--bg-card);
+            padding: 0.1rem 0.6rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            font-size: 0.75rem;
+        }
+
+        /* ---------- Toast ---------- */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--text-primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--radius);
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(120px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            max-width: 90vw;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success { border-left: 4px solid #22C55E; }
+        .toast.error { border-left: 4px solid #EF4444; }
+        .toast.loading { border-left: 4px solid #EAB308; }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 640px) {
+            .admin-nav {
+                padding: 0.6rem 1rem;
+            }
+            .admin-nav .nav-container {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.5rem;
+            }
+            .admin-nav .nav-links {
+                border-radius: 12px;
+                padding: 0.3rem;
+                justify-content: center;
+                gap: 0.1rem;
+            }
+            .admin-nav .nav-links a {
+                font-size: 0.7rem;
+                padding: 4px 10px;
+            }
+            .page-container {
+                padding: 1rem;
+            }
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .page-header .title h1 {
+                font-size: 1.4rem;
+            }
+            .rate-table {
+                font-size: 0.8rem;
+                min-width: 480px;
+            }
+            .rate-table th,
+            .rate-table td {
+                padding: 0.6rem 0.8rem;
+            }
+            .rate-table .input-field {
+                max-width: 100px;
+                padding: 0.3rem 0.5rem;
+                font-size: 0.75rem;
+            }
+            .btn-update {
+                padding: 0.3rem 0.8rem;
+                font-size: 0.7rem;
+            }
+            .action-footer {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .btn-secondary {
+                text-align: center;
+            }
+            .toast {
+                bottom: 1rem;
+                right: 1rem;
+                left: 1rem;
+                max-width: none;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+    TOP NAVIGATION (same as all admin pages)
+    ============================================================ -->
+    <nav class="admin-nav">
+        <div class="nav-container">
+            <div class="brand">
+                <h1>🚗 SpeedRentalS  <span>Admin</span></h1>
+                <p>Fleet Management · Full Control</p>
+            </div>
+            <div class="nav-links">
+                <a href="dashbord.html">DASHBOARD</a>
+                <a href="lg.html">ADD CAR</a>
+                <a href="price.html" class="active">PRICES</a>
+                <a href="carlist.html">CAR LIST</a>
+                <a href="booking.html">BOOKING</a>
+                <a href="user.html">USERS</a>
+            
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+    PAGE CONTENT
+    ============================================================ -->
+    <div class="page-container">
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="title">
+                <h1>💰 Car Rate Management</h1>
+                <p>Down Payment &amp; 1km Price per car type </p>
+            </div>
+            <div class="status-badge" id="statusBadge">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">Connected</span>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-wrapper">
+            <table class="rate-table">
+                <thead>
+                    <tr>
+                        <th>Car Type</th>
+                        <th>Down Payment ($)</th>
+                        <th>1km Price ($ per km)</th>
+                        <th style="text-align: center;">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="carTableBody">
+                    <!-- Rows injected by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+     
+
+       
+
+    </div>
+
+    <!-- ============================================================
+    TOAST NOTIFICATION
+    ============================================================ -->
+    <div class="toast" id="toast">
+        <span id="toastIcon">✅</span>
+        <span id="toastMessage">Saved</span>
+    </div>
+
+    <!-- ============================================================
+    FIREBASE + APPLICATION LOGIC (unchanged – keep your existing)
+    ============================================================ -->
+    <script type="module">
+        // ----- Firebase imports -----
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-analytics.js";
+        import {
+            getFirestore,
+            collection,
+            doc,
+            getDocs,
+            setDoc,
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
+
+        // ----- Firebase config -----
+        const firebaseConfig = {
+            apiKey: "AIzaSyDz9IWgyWveuKAXwwu_e94zozt-XhKdIWU",
+            authDomain: "car-rentals-29f85.firebaseapp.com",
+            projectId: "car-rentals-29f85",
+            storageBucket: "car-rentals-29f85.firebasestorage.app",
+            messagingSenderId: "342320781608",
+            appId: "1:342320781608:web:823f3bf0d330cc6ef4981d",
+            measurementId: "G-YB6NR05BPW"
+        };
+
+        // ----- Init Firebase -----
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        const db = getFirestore(app);
+
+        // ----- DOM refs -----
+        const tbody = document.getElementById('carTableBody');
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toastMessage');
+        const toastIcon = document.getElementById('toastIcon');
+        const statusDot = document.getElementById('statusDot');
+        const statusText = document.getElementById('statusText');
+        const resetBtn = document.getElementById('resetDefaultsBtn');
+        const refreshBtn = document.getElementById('refreshBtn');
+
+        // ----- Default rates -----
+        const DEFAULT_RATES = {
+            Sedan: { downPayment: 4500, pricePerKm: 0.18 },
+            SUV: { downPayment: 6200, pricePerKm: 0.24 },
+            Hatchback: { downPayment: 3800, pricePerKm: 0.15 },
+            Coupe: { downPayment: 5500, pricePerKm: 0.21 },
+            Station_Wagon: { downPayment: 7800, pricePerKm: 0.29 },
+            Pickup_Truck: { downPayment: 5000, pricePerKm: 0.12 }
+        };
+
+        const CAR_TYPES = Object.keys(DEFAULT_RATES);
+
+        // ----- Toast helpers -----
+        let toastTimer = null;
+
+        function showToast(message, type = 'success') {
+            const icons = { success: '✅', error: '❌', loading: '⏳' };
+            toastIcon.textContent = icons[type] || '📌';
+            toastMsg.textContent = message;
+            toast.className = 'toast ' + type;
+            void toast.offsetWidth;
+            toast.classList.add('show');
+
+            clearTimeout(toastTimer);
+            if (type !== 'loading') {
+                toastTimer = setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            }
+        }
+
+        function hideToast() {
+            toast.classList.remove('show');
+            clearTimeout(toastTimer);
+        }
+
+        // ----- Status indicator -----
+        function setStatus(connected) {
+            if (connected) {
+                statusDot.className = 'status-dot';
+                statusText.textContent = 'Connected';
+            } else {
+                statusDot.className = 'status-dot saving';
+                statusText.textContent = 'Saving…';
+            }
+        }
+        setStatus(true);
+
+        // ----- Render table -----
+        function renderTable(data) {
+            tbody.innerHTML = '';
+            CAR_TYPES.forEach(type => {
+                const vals = data[type] || DEFAULT_RATES[type] || { downPayment: 0, pricePerKm: 0 };
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><span class="car-type-badge">${type}</span></td>
+                    <td>
+                        <input type="number" class="input-field" value="${vals.downPayment}" 
+                               step="100" placeholder="Down Payment" 
+                               data-car="${type}" data-field="downPayment">
+                    </td>
+                    <td>
+                        <input type="number" class="input-field" value="${vals.pricePerKm}" 
+                               step="0.01" placeholder="Price per km" 
+                               data-car="${type}" data-field="pricePerKm">
+                    </td>
+                    <td style="text-align: center;">
+                        <button class="btn-update" data-car="${type}">✓ Update</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            // Attach update listeners
+            document.querySelectorAll('.btn-update').forEach(btn => {
+                btn.addEventListener('click', async function() {
+                    const carType = this.getAttribute('data-car');
+                    await handleUpdate(carType, this);
+                });
+            });
+
+            // Enter key on inputs triggers update
+            document.querySelectorAll('.input-field').forEach(inp => {
+                inp.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter') {
+                        const carType = this.getAttribute('data-car');
+                        const btn = document.querySelector(`.btn-update[data-car="${carType}"]`);
+                        if (btn) btn.click();
+                    }
+                });
+            });
+        }
+
+        // ----- Handle update for a single car type -----
+        async function handleUpdate(carType, btnEl) {
+            const row = btnEl.closest('tr');
+            const downInput = row.querySelector(`input[data-car="${carType}"][data-field="downPayment"]`);
+            const priceInput = row.querySelector(`input[data-car="${carType}"][data-field="pricePerKm"]`);
+
+            const downPayment = parseFloat(downInput.value);
+            const pricePerKm = parseFloat(priceInput.value);
+
+            if (isNaN(downPayment) || downPayment < 0) {
+                showToast('Please enter a valid Down Payment (positive number)', 'error');
+                return;
+            }
+            if (isNaN(pricePerKm) || pricePerKm < 0) {
+                showToast('Please enter a valid 1km price (positive number)', 'error');
+                return;
+            }
+
+            btnEl.disabled = true;
+            btnEl.textContent = '⏳ Saving…';
+            setStatus(false);
+            showToast(`Saving ${carType}…`, 'loading');
+
+            try {
+                const docRef = doc(db, 'CarRates', carType);
+                await setDoc(docRef, {
+                    downPayment,
+                    pricePerKm,
+                    updatedAt: new Date()
+                }, { merge: true });
+
+                btnEl.textContent = '✓ Saved';
+                btnEl.classList.add('saved');
+                showToast(`${carType} updated successfully!`, 'success');
+                setStatus(true);
+
+                setTimeout(() => {
+                    btnEl.textContent = '✓ Update';
+                    btnEl.classList.remove('saved');
+                    btnEl.disabled = false;
+                }, 1500);
+
+            } catch (error) {
+                console.error('Update error:', error);
+                btnEl.textContent = '⚠️ Error';
+                btnEl.disabled = false;
+                showToast(`Failed to update ${carType}: ${error.message}`, 'error');
+                setStatus(true);
+                setTimeout(() => {
+                    btnEl.textContent = '✓ Update';
+                }, 2000);
+            }
+        }
+
+        // ----- Load from Firebase -----
+        async function loadFromFirebase() {
+            showToast('Loading data from Firebase…', 'loading');
+            try {
+                const querySnapshot = await getDocs(collection(db, 'CarRates'));
+                const data = {};
+                querySnapshot.forEach(docSnap => {
+                    const id = docSnap.id;
+                    if (CAR_TYPES.includes(id)) {
+                        data[id] = docSnap.data();
+                    }
+                });
+                CAR_TYPES.forEach(type => {
+                    if (!data[type]) data[type] = { ...DEFAULT_RATES[type] };
+                });
+                renderTable(data);
+                showToast('Data loaded from Firebase ✅', 'success');
+                setStatus(true);
+            } catch (error) {
+                console.error('Load error:', error);
+                showToast('Error loading data: ' + error.message, 'error');
+                renderTable(DEFAULT_RATES);
+                setStatus(true);
+            }
+        }
+
+        // ----- Reset to defaults -----
+        async function resetToDefaults() {
+            if (!confirm('Reset all car rates to default values and save to Firebase?')) return;
+
+            showToast('Resetting to defaults…', 'loading');
+            setStatus(false);
+
+            try {
+                for (const type of CAR_TYPES) {
+                    const def = DEFAULT_RATES[type];
+                    const docRef = doc(db, 'CarRates', type);
+                    await setDoc(docRef, {
+                        downPayment: def.downPayment,
+                        pricePerKm: def.pricePerKm,
+                        updatedAt: new Date()
+                    }, { merge: true });
+                }
+                await loadFromFirebase();
+                showToast('All rates reset to defaults ✅', 'success');
+                setStatus(true);
+
+                document.querySelectorAll('.btn-update').forEach(btn => {
+                    btn.textContent = '✓ Update';
+                    btn.disabled = false;
+                    btn.classList.remove('saved');
+                });
+
+            } catch (error) {
+                console.error('Reset error:', error);
+                showToast('Reset failed: ' + error.message, 'error');
+                setStatus(true);
+            }
+        }
+
+        // ----- Refresh -----
+        async function refreshData() {
+            await loadFromFirebase();
+            document.querySelectorAll('.btn-update').forEach(btn => {
+                btn.textContent = '✓ Update';
+                btn.disabled = false;
+                btn.classList.remove('saved');
+            });
+        }
+
+        // ----- Real-time listener -----
+        let unsubscribe = null;
+
+        function listenForChanges() {
+            const unsub = onSnapshot(collection(db, 'CarRates'), (snapshot) => {
+                const anySaving = document.querySelector('.btn-update:disabled');
+                if (anySaving) return;
+
+                const data = {};
+                snapshot.forEach(docSnap => {
+                    const id = docSnap.id;
+                    if (CAR_TYPES.includes(id)) {
+                        data[id] = docSnap.data();
+                    }
+                });
+                CAR_TYPES.forEach(type => {
+                    if (!data[type]) data[type] = { ...DEFAULT_RATES[type] };
+                });
+
+                document.querySelectorAll('.input-field').forEach(inp => {
+                    const car = inp.getAttribute('data-car');
+                    const field = inp.getAttribute('data-field');
+                    if (data[car] && data[car][field] !== undefined) {
+                        const newVal = data[car][field];
+                        if (parseFloat(inp.value) !== newVal) {
+                            inp.value = newVal;
+                        }
+                    }
+                });
+
+                document.querySelectorAll('.btn-update').forEach(btn => {
+                    btn.textContent = '✓ Update';
+                    btn.disabled = false;
+                    btn.classList.remove('saved');
+                });
+            }, (error) => {
+                console.warn('Snapshot listener error:', error);
+            });
+            return unsub;
+        }
+
+        // ----- Init -----
+        async function init() {
+            await loadFromFirebase();
+            unsubscribe = listenForChanges();
+
+            resetBtn.addEventListener('click', resetToDefaults);
+            refreshBtn.addEventListener('click', refreshData);
+
+            setTimeout(() => {
+                showToast('Ready · Firebase connected', 'success');
+            }, 500);
+        }
+
+        window.addEventListener('beforeunload', () => {
+            if (unsubscribe) unsubscribe();
+        });
+
+        init();
+        window.showToast = showToast;
+        console.log('🚗 Car Rate Manager with Firebase ready!');
+    </script>
+
+</body>
+</html>

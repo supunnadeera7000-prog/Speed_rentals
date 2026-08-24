@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <title>CarVista · Add New Vehicle</title>
+
+    <!-- ===== Google Font ===== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- ===== STYLES ===== -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1E40AF;
+            --primary-hover: #1E3A8A;
+            --primary-light: #DBEAFE;
+            --bg-body: #F1F5F9;
+            --bg-card: #FFFFFF;
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --text-muted: #94A3B8;
+            --border-color: #E2E8F0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --radius: 12px;
+            --radius-card: 16px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, system-ui, sans-serif;
+            background: var(--bg-body);
+            min-height: 100vh;
+            color: var(--text-primary);
+        }
+
+        /* ---- top nav ---- */
+        .admin-nav {
+            background: #0F172A;
+            border-bottom: 2px solid var(--primary);
+            padding: 0.75rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-md);
+        }
+
+        .admin-nav .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .admin-nav .brand h1 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: white;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .admin-nav .brand h1 span {
+            background: var(--primary);
+            font-size: 0.65rem;
+            padding: 2px 12px;
+            border-radius: 40px;
+            font-weight: 600;
+        }
+
+        .admin-nav .brand p {
+            font-size: 0.7rem;
+            color: #94A3B8;
+            margin: 0;
+            letter-spacing: 0.5px;
+        }
+
+        .admin-nav .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+            background: #1E293B;
+            padding: 0.3rem 0.6rem;
+            border-radius: 60px;
+            border: 1px solid #334155;
+        }
+
+        .admin-nav .nav-links a {
+            color: #CBD5E1;
+            text-decoration: none;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            transition: all 0.15s ease;
+        }
+
+        .admin-nav .nav-links a:hover,
+        .admin-nav .nav-links a.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* ---- page ---- */
+        .page-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 2rem 3rem;
+        }
+
+        /* ---- card ---- */
+        .form-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        .form-card .card-header {
+            background: var(--primary);
+            padding: 1.5rem 2rem;
+        }
+
+        .form-card .card-header h1 {
+            color: white;
+            font-weight: 700;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .form-card .card-header h1 span {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.15rem 0.9rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .form-card .card-header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.85rem;
+            margin-top: 0.2rem;
+        }
+
+        /* ---- grid ---- */
+        .form-grid {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 2rem 2rem 1.8rem;
+            gap: 2rem;
+        }
+
+        .form-grid .left-panel {
+            flex: 1.2;
+            min-width: 300px;
+        }
+        .form-grid .right-panel {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        /* ---- inputs ---- */
+        .input-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .input-group .input-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--text-secondary);
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .input-group input[type="text"],
+        .input-group input[type="number"],
+        .input-group select {
+            width: 100%;
+            padding: 0.65rem 1rem;
+            border-radius: var(--radius);
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-card);
+            font-size: 0.9rem;
+            font-family: inherit;
+            transition: all 0.15s ease;
+            outline: none;
+            color: var(--text-primary);
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.12);
+        }
+
+        /* ---- list boxes ---- */
+        .listbox-container,
+        .district-listbox {
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius);
+            background: var(--bg-card);
+            overflow: hidden;
+            margin-top: 0.2rem;
+        }
+
+        .listbox-container .listbox-items,
+        .district-listbox .district-items {
+            max-height: 140px;
+            overflow-y: auto;
+            padding: 0.2rem 0;
+        }
+
+        .listbox-item,
+        .district-item {
+            padding: 0.55rem 1rem;
+            font-size: 0.85rem;
+            cursor: pointer;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-primary);
+            transition: background 0.1s;
+        }
+
+        .listbox-item:last-child,
+        .district-item:last-child {
+            border-bottom: none;
+        }
+
+        .listbox-item:hover,
+        .district-item:hover {
+            background: var(--primary-light);
+        }
+
+        .listbox-item.selected,
+        .district-item.selected {
+            background: var(--primary-light);
+            font-weight: 600;
+            border-left: 3px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .small-hint {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 0.3rem;
+            padding-left: 0.2rem;
+        }
+
+        /* ---- radios ---- */
+        .radio-group {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            margin-top: 0.2rem;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            cursor: pointer;
+        }
+
+        .radio-option input[type="radio"] {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .radio-option label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        /* ---- image upload ---- */
+        .image-upload-area {
+            background: #F8FAFC;
+            border-radius: var(--radius);
+            border: 2px dashed var(--border-color);
+            padding: 1rem;
+            text-align: center;
+            margin-bottom: 1.25rem;
+            transition: border-color 0.15s ease;
+        }
+
+        .image-upload-area:hover {
+            border-color: var(--primary);
+        }
+
+        .image-upload-area .image-preview {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.8rem;
+            padding: 0.8rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .image-upload-area .image-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .image-upload-area .image-preview p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .image-upload-area .image-preview img {
+            max-width: 100%;
+            max-height: 120px;
+            border-radius: 8px;
+            margin-bottom: 6px;
+        }
+
+        .btn-select-image {
+            background: var(--primary);
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-family: inherit;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-select-image:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-select-image:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ---- add button ---- */
+        .btn-add {
+            width: 100%;
+            background: var(--primary);
+            border: none;
+            padding: 0.8rem 0;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            box-shadow: var(--shadow-sm);
+            font-family: inherit;
+            margin-top: 0.5rem;
+        }
+
+        .btn-add:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-add:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ---- toast ---- */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--text-primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--radius);
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(120px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 999;
+            max-width: 90vw;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success {
+            border-left: 4px solid #22C55E;
+        }
+        .toast.error {
+            border-left: 4px solid #EF4444;
+        }
+        .toast.info {
+            border-left: 4px solid #3B82F6;
+        }
+
+        /* ---- responsive ---- */
+        @media (max-width: 640px) {
+            .admin-nav {
+                padding: 0.6rem 1rem;
+            }
+            .admin-nav .nav-container {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.5rem;
+            }
+            .admin-nav .nav-links {
+                border-radius: 12px;
+                padding: 0.3rem;
+                justify-content: center;
+            }
+            .admin-nav .nav-links a {
+                font-size: 0.7rem;
+                padding: 4px 10px;
+            }
+            .page-container {
+                padding: 1rem;
+            }
+            .form-grid {
+                flex-direction: column;
+                padding: 1.5rem;
+                gap: 0.5rem;
+            }
+            .form-grid .left-panel,
+            .form-grid .right-panel {
+                min-width: 0;
+            }
+            .form-card .card-header {
+                padding: 1.2rem 1.2rem;
+            }
+            .form-card .card-header h1 {
+                font-size: 1.3rem;
+                flex-wrap: wrap;
+            }
+            .radio-group {
+                gap: 0.8rem;
+            }
+            .toast {
+                bottom: 1rem;
+                right: 1rem;
+                left: 1rem;
+                max-width: none;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== TOP NAV ===== -->
+    <nav class="admin-nav">
+        <div class="nav-container">
+            <div class="brand">
+                <h1>🚗 SpeedRentalS <span>Admin</span></h1>
+                <p>Fleet Management · Full Control</p>
+            </div>
+            <div class="nav-links">
+                <a href="dashbord.html">DASHBOARD</a>
+                <a href="lg.html" class="active">ADD CAR</a>
+                <a href="price.html">PRICES</a>
+                <a href="carlist.html">CAR LIST</a>
+                <a href="booking.html">BOOKING</a>
+                <a href="user.html">USERS</a>
+              
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== PAGE ===== -->
+    <div class="page-container">
+
+        <div class="form-card">
+            <div class="card-header">
+                <h1>
+                    🚗 Add New Vehicle
+                    <span>Complete Specs</span>
+                </h1>
+                <p>Fill all vehicle details — price, number, year &amp; more</p>
+            </div>
+
+            <div class="form-grid">
+
+                <!-- LEFT -->
+                <div class="left-panel">
+                    <div class="input-group">
+                        <div class="input-label">🚗 Vehicle Name</div>
+                        <input type="text" placeholder="e.g., Toyota Camry" id="carName" />
+                    </div>
+                    <div class="input-group">
+                        <div class="input-label">💰 Price (LKR)</div>
+                        <input type="text" placeholder="e.g., 12000" id="price" />
+                    </div>
+                    <div class="input-group">
+                        <div class="input-label">🔢 Vehicle Number Plate</div>
+                        <input type="text" placeholder="e.g., ABC-1234" id="vehicleNumber" />
+                    </div>
+                    <div class="input-group">
+                        <div class="input-label">📅 Vehicle Year</div>
+                        <input type="text" placeholder="e.g., 2022" id="year" />
+                    </div>
+
+                    <!-- Car Type -->
+                    <div class="input-group">
+                        <div class="input-label">🏷️ Car Type</div>
+                        <div class="listbox-container">
+                            <div class="listbox-items" id="carTypeList">
+                                <div class="listbox-item" data-value="Sedan">Sedan</div>
+                                <div class="listbox-item" data-value="SUV">SUV</div>
+                                <div class="listbox-item" data-value="Hatchback">Hatchback</div>
+                                <div class="listbox-item" data-value="Coupe">Coupe</div>
+                                <div class="listbox-item" data-value="Station_Wagon">Station Wagon</div>
+                                <div class="listbox-item" data-value="Pickup_Truck">Pickup Truck</div>
+                            </div>
+                        </div>
+                        <div class="small-hint">▼ Click to select</div>
+                    </div>
+
+                    <!-- Brand -->
+                    <div class="input-group">
+                        <div class="input-label">📋 Vehicle Brand</div>
+                        <div class="listbox-container">
+                            <div class="listbox-items" id="brandList">
+                                <div class="listbox-item" data-value="Toyota">Toyota</div>
+                                <div class="listbox-item" data-value="Honda">Honda</div>
+                                <div class="listbox-item" data-value="Tesla">Tesla</div>
+                                <div class="listbox-item" data-value="Nissan">Nissan</div>
+                                <div class="listbox-item" data-value="Suzuki">Suzuki</div>
+                                <div class="listbox-item" data-value="Hyundai">Hyundai</div>
+                                <div class="listbox-item" data-value="KIA">KIA</div>
+                                <div class="listbox-item" data-value="Ford">Ford</div>
+                                <div class="listbox-item" data-value="BMW">BMW</div>
+                                <div class="listbox-item" data-value="Mercedes">Mercedes</div>
+                                <div class="listbox-item" data-value="Daihatsu">Daihatsu</div>
+                            </div>
+                        </div>
+                        <div class="small-hint" id="selectedBrandHint">▼ Selected: Tesla</div>
+                    </div>
+                </div>
+
+                <!-- RIGHT -->
+                <div class="right-panel">
+                    <!-- Fuel -->
+                    <div class="input-group">
+                        <div class="input-label">⛽ Fuel Type</div>
+                        <div class="radio-group">
+                            <div class="radio-option"><input type="radio" name="fuelType" value="Petrol" id="petrol" /><label for="petrol">Petrol</label></div>
+                            <div class="radio-option"><input type="radio" name="fuelType" value="Diesel" id="diesel" /><label for="diesel">Diesel</label></div>
+                            <div class="radio-option"><input type="radio" name="fuelType" value="Electric" id="electric" checked /><label for="electric">Electric</label></div>
+                        </div>
+                    </div>
+
+                    <!-- AC -->
+                    <div class="input-group">
+                        <div class="input-label">❄️ AC Type</div>
+                        <div class="radio-group">
+                            <div class="radio-option"><input type="radio" name="acType" value="AC" id="acYes" /><label for="acYes">AC</label></div>
+                            <div class="radio-option"><input type="radio" name="acType" value="Non AC" id="acNo" /><label for="acNo">Non AC</label></div>
+                        </div>
+                    </div>
+
+                    <!-- Gear -->
+                    <div class="input-group">
+                        <div class="input-label">⚙️ Gear Type</div>
+                        <div class="radio-group">
+                            <div class="radio-option"><input type="radio" name="gearType" value="Auto" id="auto" /><label for="auto">Auto</label></div>
+                            <div class="radio-option"><input type="radio" name="gearType" value="Manual" id="manual" /><label for="manual">Manual</label></div>
+                        </div>
+                    </div>
+
+                    <!-- Passenger -->
+                    <div class="input-group">
+                        <div class="input-label">🧑‍🤝‍🧑 Passenger Capacity</div>
+                        <select id="passengerCapacity">
+                            <option value="2">2 Passengers</option>
+                            <option value="3">3 Passengers</option>
+                            <option value="4" selected>4 Passengers</option>
+                            <option value="5">5 Passengers</option>
+                            <option value="6">6 Passengers</option>
+                            <option value="7">7 Passengers</option>
+                        </select>
+                        <div class="small-hint">▼ Select passenger capacity</div>
+                    </div>
+
+                    <!-- IMAGE UPLOAD - Select Image button uploads to ImgBB -->
+                    <div class="image-upload-area">
+                        <div class="image-preview" id="imagePreview">
+                            <div class="image-icon">🖼️🚘</div>
+                            <p>Car image preview</p>
+                            <p style="font-size:0.7rem;" id="fileName">No file chosen</p>
+                        </div>
+                        <button class="btn-select-image" id="selectImageBtn" onclick="document.getElementById('fileInput').click();">
+                            📸 Select Image
+                        </button>
+                        <input type="file" id="fileInput" style="display:none;" accept="image/*" />
+                        <div class="small-hint" style="margin-top: 8px; text-align:center;">Click "Select Image" to upload to ImgBB</div>
+                        <!-- hidden field to store ImgBB URL -->
+                        <input type="hidden" id="imageUrl" value="" />
+                        <div id="uploadStatus" style="font-size:0.75rem; margin-top:6px; color:var(--text-muted);"></div>
+                    </div>
+
+                    <!-- District -->
+                    <div class="input-group">
+                        <div class="input-label">🗺️ Selected District</div>
+                        <div class="district-listbox">
+                            <div class="district-items" id="districtList">
+                                <div class="district-item" data-value="Colombo">Colombo</div>
+                                <div class="district-item" data-value="Gampaha">Gampaha</div>
+                                <div class="district-item" data-value="Kalutara">Kalutara</div>
+                                <div class="district-item" data-value="Kandy">Kandy</div>
+                                <div class="district-item" data-value="Matale">Matale</div>
+                                <div class="district-item" data-value="Nuwara Eliya">Nuwara Eliya</div>
+                                <div class="district-item" data-value="Galle">Galle</div>
+                                <div class="district-item" data-value="Matara">Matara</div>
+                                <div class="district-item" data-value="Hambantota">Hambantota</div>
+                                <div class="district-item" data-value="Jaffna">Jaffna</div>
+                                <div class="district-item" data-value="Batticaloa">Batticaloa</div>
+                                <div class="district-item" data-value="Trincomalee">Trincomalee</div>
+                                <div class="district-item" data-value="Kurunegala">Kurunegala</div>
+                                <div class="district-item" data-value="Anuradhapura">Anuradhapura</div>
+                                <div class="district-item" data-value="Polonnaruwa">Polonnaruwa</div>
+                                <div class="district-item" data-value="Badulla">Badulla</div>
+                                <div class="district-item" data-value="Monaragala">Monaragala</div>
+                                <div class="district-item" data-value="Ratnapura">Ratnapura</div>
+                                <div class="district-item" data-value="Kegalle">Kegalle</div>
+                                <div class="district-item" data-value="Puttalam">Puttalam</div>
+                                <div class="district-item" data-value="Mannar">Mannar</div>
+                                <div class="district-item" data-value="Vavuniya">Vavuniya</div>
+                                <div class="district-item" data-value="Mullaitivu">Mullaitivu</div>
+                                <div class="district-item" data-value="Kilinochchi">Kilinochchi</div>
+                            </div>
+                        </div>
+                        <div class="small-hint" id="selectedDistrictHint">▼ Kalutara selected</div>
+                    </div>
+
+                    <!-- ADD BUTTON -->
+                    <button class="btn-add" id="addCarBtn" onclick="addCar()">➕ ADD Car</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ============================================================
+    FIREBASE + ImgBB UPLOAD LOGIC
+    ============================================================ -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-analytics.js";
+        import { getFirestore, collection, addDoc }
+        from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
+
+        // Firebase config
+        const firebaseConfig = {
+            apiKey: "AIzaSyDz9IWgyWveuKAXwwu_e94zozt-XhKdIWU",
+            authDomain: "car-rentals-29f85.firebaseapp.com",
+            projectId: "car-rentals-29f85",
+            storageBucket: "car-rentals-29f85.firebasestorage.app",
+            messagingSenderId: "342320781608",
+            appId: "1:342320781608:web:823f3bf0d330cc6ef4981d",
+            measurementId: "G-YB6NR05BPW"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        const db = getFirestore(app);
+
+        // ---- ImgBB API Key ----
+        const IMGBB_API_KEY = 'ecbd66f81050ae405ba7ed1281575b6a';
+
+        // ---- DOM refs ----
+        const toastEl = document.getElementById('toast');
+        const fileInput = document.getElementById('fileInput');
+        const selectImageBtn = document.getElementById('selectImageBtn');
+        const addCarBtn = document.getElementById('addCarBtn');
+        const imageUrlHidden = document.getElementById('imageUrl');
+        const fileNameDisplay = document.getElementById('fileName');
+        const uploadStatus = document.getElementById('uploadStatus');
+        const imagePreview = document.getElementById('imagePreview');
+
+        let toastTimeout = null;
+
+        // ---- Toast ----
+        function showToast(msg, type = 'success') {
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastEl.textContent = msg;
+            toastEl.className = 'toast ' + type;
+            void toastEl.offsetWidth;
+            toastEl.classList.add('show');
+            toastTimeout = setTimeout(() => toastEl.classList.remove('show'), 4000);
+        }
+
+        // ---- File input change: AUTO UPLOAD to ImgBB when file is selected ----
+        fileInput.addEventListener('change', async function() {
+            const file = this.files[0];
+            if (!file) return;
+
+            // Show file name
+            fileNameDisplay.textContent = file.name;
+
+            // Disable button while uploading
+            selectImageBtn.disabled = true;
+            selectImageBtn.textContent = '⏳ Uploading...';
+            uploadStatus.textContent = 'Uploading to ImgBB...';
+            uploadStatus.style.color = '#3B82F6';
+
+            try {
+                const formData = new FormData();
+                formData.append('image', file);
+
+                const response = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    const imageUrl = result.data.url;
+                    imageUrlHidden.value = imageUrl;
+
+                    // Show preview with image
+                    imagePreview.innerHTML = `
+                        <img src="${imageUrl}" alt="car preview" />
+                        <p style="font-size:0.7rem; color: #22C55E;">✅ Image uploaded to ImgBB</p>
+                        <p style="font-size:0.65rem; word-break:break-all; color:var(--text-muted);">${imageUrl}</p>
+                    `;
+
+                    uploadStatus.textContent = '✅ Upload complete!';
+                    uploadStatus.style.color = '#22C55E';
+                    showToast('✅ Image uploaded to ImgBB successfully!', 'success');
+                } else {
+                    const errMsg = result.error?.message || 'unknown error';
+                    uploadStatus.textContent = '❌ Upload failed: ' + errMsg;
+                    uploadStatus.style.color = '#EF4444';
+                    showToast('❌ ImgBB upload failed: ' + errMsg, 'error');
+                }
+            } catch (err) {
+                console.error('Upload error:', err);
+                uploadStatus.textContent = '❌ Error: ' + err.message;
+                uploadStatus.style.color = '#EF4444';
+                showToast('❌ Error uploading image: ' + err.message, 'error');
+            } finally {
+                selectImageBtn.disabled = false;
+                selectImageBtn.textContent = '📸 Select Image';
+                // Reset file input so same file can be re-selected
+                fileInput.value = '';
+            }
+        });
+
+        // ---- Add Car (saves imageUrl from ImgBB into Firestore) ----
+        window.addCar = async function() {
+            // Gather values
+            const carName = document.getElementById('carName').value.trim();
+            const price = document.getElementById('price').value.trim();
+            const vehicleNumber = document.getElementById('vehicleNumber').value.trim();
+            const year = document.getElementById('year').value.trim();
+
+            const selectedCarType = document.querySelector('#carTypeList .listbox-item.selected');
+            const carType = selectedCarType ? selectedCarType.getAttribute('data-value') : '';
+
+            const selectedBrand = document.querySelector('#brandList .listbox-item.selected');
+            const brand = selectedBrand ? selectedBrand.getAttribute('data-value') : '';
+
+            const fuelType = document.querySelector('input[name="fuelType"]:checked');
+            const fuel = fuelType ? fuelType.value : '';
+
+            const acType = document.querySelector('input[name="acType"]:checked');
+            const ac = acType ? acType.value : '';
+
+            const gearType = document.querySelector('input[name="gearType"]:checked');
+            const gear = gearType ? gearType.value : '';
+
+            const passengerSelect = document.getElementById('passengerCapacity');
+            const passenger = passengerSelect ? passengerSelect.value : '4';
+
+            const selectedDistrict = document.querySelector('#districtList .district-item.selected');
+            const district = selectedDistrict ? selectedDistrict.getAttribute('data-value') : '';
+
+            // Get image URL from hidden field (set by ImgBB upload)
+            const imageUrl = imageUrlHidden.value.trim();
+
+            // Validation
+            if (!carName || !price || !vehicleNumber || !year) {
+                showToast('Please fill in all required fields (Name, Price, Vehicle Number, Year)', 'error');
+                return;
+            }
+
+            if (!imageUrl) {
+                showToast('Please select an image first (click "Select Image" button)', 'error');
+                return;
+            }
+
+            // Disable add button
+            addCarBtn.disabled = true;
+            addCarBtn.textContent = '⏳ Saving...';
+
+            try {
+                const docRef = await addDoc(collection(db, "Addcar"), {
+                    CarName: carName,
+                    Price: price,
+                    VehicleNumber: vehicleNumber,
+                    Year: year,
+                    CarType: carType,
+                    Brand: brand,
+                    FuelType: fuel,
+                    ACType: ac,
+                    GearType: gear,
+                    PassengerCapacity: passenger,
+                    District: district,
+                    ImageURL: imageUrl,        // ImgBB link saved here
+                    CreatedAt: new Date()
+                });
+
+                showToast('✅ Car added successfully! (Image from ImgBB)', 'success');
+
+                // Clear form (except image preview)
+                document.getElementById('carName').value = '';
+                document.getElementById('price').value = '';
+                document.getElementById('vehicleNumber').value = '';
+                document.getElementById('year').value = '';
+                imageUrlHidden.value = '';
+                fileNameDisplay.textContent = 'No file chosen';
+                uploadStatus.textContent = '';
+                // Reset preview
+                imagePreview.innerHTML = `
+                    <div class="image-icon">🖼️🚘</div>
+                    <p>Car image preview</p>
+                    <p style="font-size:0.7rem;" id="fileName">No file chosen</p>
+                `;
+
+            } catch (error) {
+                console.error('Firestore error:', error);
+                showToast('❌ Error saving data: ' + error.message, 'error');
+            } finally {
+                addCarBtn.disabled = false;
+                addCarBtn.textContent = '➕ ADD Car';
+            }
+        };
+
+        // ---- List box selection handlers ----
+        document.querySelectorAll('#carTypeList .listbox-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('#carTypeList .listbox-item').forEach(i => i.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        document.querySelectorAll('#brandList .listbox-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('#brandList .listbox-item').forEach(i => i.classList.remove('selected'));
+                this.classList.add('selected');
+                document.getElementById('selectedBrandHint').textContent = '▼ Selected: ' + this.textContent;
+            });
+        });
+
+        document.querySelectorAll('#districtList .district-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('#districtList .district-item').forEach(i => i.classList.remove('selected'));
+                this.classList.add('selected');
+                document.getElementById('selectedDistrictHint').textContent = '▼ ' + this.textContent + ' selected';
+            });
+        });
+
+        // Default selections
+        document.querySelector('#brandList .listbox-item[data-value="Tesla"]')?.classList.add('selected');
+        document.querySelector('#districtList .district-item[data-value="Kalutara"]')?.classList.add('selected');
+        document.querySelector('#carTypeList .listbox-item:first-child')?.classList.add('selected');
+
+        console.log('✅ Firebase + ImgBB ready - Image uploads when you select a file');
+    </script>
+</body>
+</html>

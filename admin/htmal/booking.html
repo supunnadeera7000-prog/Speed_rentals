@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <title>Admin · Bookings</title>
+
+    <!-- ============================================================
+    PROFESSIONAL BASIC THEME (same as other admin pages)
+    ============================================================ -->
+    <style>
+        /* ---------- Google Font ---------- */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1E40AF;
+            --primary-hover: #1E3A8A;
+            --primary-light: #DBEAFE;
+            --bg-body: #F1F5F9;
+            --bg-card: #FFFFFF;
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --text-muted: #94A3B8;
+            --border-color: #E2E8F0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --radius: 12px;
+            --radius-card: 16px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, system-ui, sans-serif;
+            background: var(--bg-body);
+            min-height: 100vh;
+            color: var(--text-primary);
+            padding: 0;
+        }
+
+        /* ---------- Top Navigation (same as other pages) ---------- */
+        .admin-nav {
+            background: #0F172A;
+            border-bottom: 2px solid var(--primary);
+            padding: 0.75rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-md);
+        }
+
+        .admin-nav .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .admin-nav .brand h1 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: white;
+            letter-spacing: -0.5px;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .admin-nav .brand h1 span {
+            background: var(--primary);
+            font-size: 0.65rem;
+            padding: 2px 12px;
+            border-radius: 40px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .admin-nav .brand p {
+            font-size: 0.7rem;
+            color: #94A3B8;
+            margin: 0;
+            letter-spacing: 0.5px;
+        }
+
+        .admin-nav .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+            background: #1E293B;
+            padding: 0.3rem 0.6rem;
+            border-radius: 60px;
+            border: 1px solid #334155;
+        }
+
+        .admin-nav .nav-links a {
+            color: #CBD5E1;
+            text-decoration: none;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            transition: all 0.15s ease;
+        }
+
+        .admin-nav .nav-links a:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .admin-nav .nav-links a.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* ---------- Page Container ---------- */
+        .page-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 2rem 3rem;
+        }
+
+        /* ---------- Page Header ---------- */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .page-header .title h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .page-header .title p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 2px;
+        }
+
+        .page-header .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .page-header .badge-count {
+            background: var(--bg-card);
+            padding: 0.35rem 1.2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-refresh {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 0.35rem 1.4rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-family: inherit;
+        }
+
+        .btn-refresh:hover {
+            background: #F1F5F9;
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-refresh:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ---------- Bookings Grid ---------- */
+        .bookings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 1.8rem;
+        }
+
+        /* ---------- Booking Card ---------- */
+        .booking-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .booking-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+            border-color: var(--primary-light);
+        }
+
+        .booking-card .card-header {
+            background: #F8FAFC;
+            padding: 0.8rem 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .booking-card .doc-id {
+            font-weight: 600;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            font-family: 'Inter', monospace;
+            background: var(--bg-card);
+            padding: 0.15rem 0.8rem;
+            border-radius: 40px;
+            border: 1px solid var(--border-color);
+            max-width: 150px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .booking-card .status-badge {
+            font-size: 0.6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            letter-spacing: 0.5px;
+            background: var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        .booking-card .status-badge.success {
+            background: #DCFCE7;
+            color: #166534;
+        }
+
+        .booking-card .status-badge.pending {
+            background: #FEF9C3;
+            color: #854D0E;
+        }
+
+        .booking-card .status-badge.failed {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+
+        /* Card Body */
+        .booking-card .card-body {
+            padding: 1.2rem 1.2rem 0.8rem;
+            flex: 1;
+        }
+
+        .booking-card .user-row {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .booking-card .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .booking-card .user-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .booking-card .user-name {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .booking-card .user-email {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .booking-card .car-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .booking-card .car-type {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            margin-bottom: 0.4rem;
+        }
+
+        .booking-card .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.2rem 1rem;
+            margin-top: 0.4rem;
+        }
+
+        .booking-card .detail-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            padding: 0.15rem 0;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .booking-card .detail-item .label {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .booking-card .detail-item .value {
+            font-weight: 600;
+            color: var(--text-primary);
+            text-align: right;
+            max-width: 60%;
+            word-break: break-word;
+        }
+
+        .booking-card .detail-item .value.highlight {
+            color: var(--primary);
+        }
+
+        /* total price row – extra emphasis */
+        .booking-card .detail-item.total-price {
+            border-bottom: 2px solid var(--primary-light);
+            background: #F8FAFC;
+            margin-top: 0.2rem;
+            padding: 0.3rem 0.5rem;
+            border-radius: 8px;
+            grid-column: 1 / -1;
+        }
+        .booking-card .detail-item.total-price .value {
+            font-weight: 800;
+            color: #0F2B5C;
+            font-size: 0.85rem;
+        }
+
+        .booking-card .dates-row {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.6rem;
+            padding-top: 0.6rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .booking-card .date-block {
+            flex: 1;
+            background: #F8FAFC;
+            border-radius: var(--radius);
+            padding: 0.3rem 0.5rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .booking-card .date-block .label {
+            font-size: 0.5rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        .booking-card .date-block .value {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-top: 0.1rem;
+        }
+
+        /* Card Footer — Delete button ONLY */
+        .booking-card .card-footer {
+            padding: 0.7rem 1.2rem 1rem;
+            display: flex;
+            justify-content: center;
+            border-top: 1px solid var(--border-color);
+            background: #FAFBFC;
+        }
+
+        .booking-card .btn-delete {
+            width: 100%;
+            max-width: 200px;
+            background: #FEE2E2;
+            border: none;
+            padding: 0.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            color: #DC2626;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .booking-card .btn-delete:hover {
+            background: #FECACA;
+            transform: scale(0.97);
+        }
+
+        .booking-card .btn-delete:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* ---------- Empty State ---------- */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-muted);
+            background: var(--bg-card);
+            border-radius: var(--radius-card);
+            border: 2px dashed var(--border-color);
+        }
+
+        .empty-state .big-icon {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ---------- Toast ---------- */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--text-primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--radius);
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(120px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 999;
+            max-width: 90vw;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success { border-left: 4px solid #22C55E; }
+        .toast.error { border-left: 4px solid #EF4444; }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 640px) {
+            .admin-nav {
+                padding: 0.6rem 1rem;
+            }
+            .admin-nav .nav-container {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.5rem;
+            }
+            .admin-nav .nav-links {
+                border-radius: 12px;
+                padding: 0.3rem;
+                justify-content: center;
+                gap: 0.1rem;
+            }
+            .admin-nav .nav-links a {
+                font-size: 0.7rem;
+                padding: 4px 10px;
+            }
+            .page-container {
+                padding: 1rem;
+            }
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .page-header .title h1 {
+                font-size: 1.4rem;
+            }
+            .page-header .header-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+            .bookings-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+            .booking-card .detail-grid {
+                grid-template-columns: 1fr;
+            }
+            .booking-card .dates-row {
+                flex-direction: column;
+            }
+            .toast {
+                bottom: 1rem;
+                right: 1rem;
+                left: 1rem;
+                max-width: none;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+    TOP NAVIGATION (same as all admin pages)
+    ============================================================ -->
+    <nav class="admin-nav">
+        <div class="nav-container">
+            <div class="brand">
+                <h1>🚗 SpeedRentalS <span>Admin</span></h1>
+                <p>Fleet Management · Full Control</p>
+            </div>
+            <div class="nav-links">
+                <a href="dashbord.html">DASHBOARD</a>
+                <a href="lg.html">ADD CAR</a>
+                <a href="price.html">PRICES</a>
+                <a href="carlist.html">CAR LIST</a>
+                <a href="booking.html" class="active">BOOKING</a>
+                <a href="user.html">USERS</a>
+                
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+    PAGE CONTENT
+    ============================================================ -->
+    <div class="page-container">
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="title">
+                <h1>📋 All Bookings</h1>
+                <p>Manage customer bookings — view, track, and delete</p>
+            </div>
+            <div class="header-actions">
+                <span class="badge-count" id="bookingCount">0 bookings</span>
+                <button class="btn-refresh" id="refreshBtn">⟳ Refresh</button>
+            </div>
+        </div>
+
+        <!-- Bookings Grid -->
+        <div class="bookings-grid" id="bookingsGrid">
+            <!-- Loading state -->
+            <div class="empty-state">
+                <span class="big-icon">⏳</span>
+                Loading bookings...
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ============================================================
+    TOAST NOTIFICATION
+    ============================================================ -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ============================================================
+    FIREBASE + APPLICATION LOGIC
+    ============================================================ -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-analytics.js";
+        import {
+            getFirestore,
+            collection,
+            getDocs,
+            deleteDoc,
+            doc
+        } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDz9IWgyWveuKAXwwu_e94zozt-XhKdIWU",
+            authDomain: "car-rentals-29f85.firebaseapp.com",
+            projectId: "car-rentals-29f85",
+            storageBucket: "car-rentals-29f85.firebasestorage.app",
+            messagingSenderId: "342320781608",
+            appId: "1:342320781608:web:823f3bf0d330cc6ef4981d",
+            measurementId: "G-YB6NR05BPW"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        const db = getFirestore(app);
+
+        // ─── DOM ───
+        const grid = document.getElementById('bookingsGrid');
+        const countBadge = document.getElementById('bookingCount');
+        const refreshBtn = document.getElementById('refreshBtn');
+        const toastEl = document.getElementById('toast');
+        let toastTimeout = null;
+
+        function showToast(msg, type = 'success') {
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastEl.textContent = msg;
+            toastEl.className = 'toast ' + type;
+            void toastEl.offsetWidth;
+            toastEl.classList.add('show');
+            toastTimeout = setTimeout(() => toastEl.classList.remove('show'), 2800);
+        }
+
+        // ─── FORMAT DATE ────────────────────────────────────────────
+        function formatDate(value) {
+            if (!value || value === '—') return '—';
+            if (value?.toDate && typeof value.toDate === 'function') {
+                const d = value.toDate();
+                return d.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' }) +
+                       ' · ' + d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+            }
+            if (typeof value === 'string') {
+                const cleaned = value.replace(' at ', 'T').replace(' UTC+', '+');
+                const d = new Date(cleaned);
+                if (!isNaN(d)) {
+                    return d.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' }) +
+                           ' · ' + d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+                }
+                return value.replace(' at ', ' · ').slice(0, 24);
+            }
+            return String(value);
+        }
+
+        // ─── RENDER ──────────────────────────────────────────────────
+        function renderBookings(bookings) {
+            if (!bookings || bookings.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <span class="big-icon">📭</span>
+                        <p style="font-weight:600; font-size:1.1rem;">No bookings</p>
+                        <p style="font-size:0.85rem; color:var(--text-muted);">Bookings will appear here</p>
+                    </div>
+                `;
+                countBadge.textContent = '0 bookings';
+                return;
+            }
+
+            let html = '';
+            bookings.forEach((b) => {
+                const id = b.id;
+                const d = b.data;
+
+                const userName = d.userName || d.name || d.user || '—';
+                const userEmail = d.userEmail || d.email || d.mail || '—';
+                const carName = d.carName || '—';
+                const carType = d.carType || '—';
+                const vehicleNumber = d.vehicleNumber || '—';
+                const fuelType = d.fuelType || '—';
+                const gearType = d.gearType || '—';
+                const location = d.location || '—';
+                const pricePerDay = d.pricePerDay ?? '—';
+                const pricePerKm = d.pricePerKm ?? '—';
+                const downPayment = d.downPayment ?? '—';
+                const paymentStatus = d.paymentStatus || 'default';
+                const startDate = d.startDate || '—';
+                const endDate = d.endDate || '—';
+                // --- TOTAL PRICE (display only) ---
+                const totalPrice = d.totalPrice ?? d.totalPrice !== undefined ? d.totalPrice : '—';
+
+                let statusClass = 'default';
+                const ps = paymentStatus.toLowerCase();
+                if (ps === 'success') statusClass = 'success';
+                else if (ps === 'pending') statusClass = 'pending';
+                else if (ps === 'failed') statusClass = 'failed';
+
+                const avatarLetter = (userName !== '—') ? userName.charAt(0).toUpperCase() : 'U';
+
+                html += `
+                    <div class="booking-card" data-id="${id}">
+                        <div class="card-header">
+                            <span class="doc-id" title="${id}">🆔 ${id.slice(0, 12)}…</span>
+                            <span class="status-badge ${statusClass}">${paymentStatus}</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="user-row">
+                                <div class="user-avatar">${avatarLetter}</div>
+                                <div class="user-info">
+                                    <div class="user-name">${userName}</div>
+                                    <div class="user-email">${userEmail}</div>
+                                </div>
+                            </div>
+                            <div class="car-name">${carName}</div>
+                            <div class="car-type">${carType} · ${gearType} · ${fuelType}</div>
+                            <div class="detail-grid">
+                                <div class="detail-item">
+                                    <span class="label">🚘 Reg.</span>
+                                    <span class="value highlight">${vehicleNumber}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">📍 Location</span>
+                                    <span class="value">${location}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">💰 / day</span>
+                                    <span class="value">${pricePerDay}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">⛽ / km</span>
+                                    <span class="value">${pricePerKm}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">💵 Down Payment</span>
+                                    <span class="value">${downPayment}</span>
+                                </div>
+                                <!-- Vehicle Number Display - Highlighted -->
+                                <div class="detail-item" style="grid-column: 1 / -1; background: var(--primary-light); border-radius: 8px; padding: 0.3rem 0.5rem; margin-top: 0.2rem; border-bottom: 2px solid var(--primary);">
+                                    <span class="label" style="font-weight: 700; color: var(--primary);">🔢 VEHICLE NUMBER</span>
+                                    <span class="value" style="font-weight: 800; color: var(--primary); font-size: 0.9rem;">${vehicleNumber}</span>
+                                </div>
+                                <!-- TOTAL PRICE row -->
+                                <div class="detail-item total-price">
+                                    <span class="label">🧾 TOTAL PRICE</span>
+                                    <span class="value">${totalPrice}</span>
+                                </div>
+                            </div>
+                            <div class="dates-row">
+                                <div class="date-block">
+                                    <div class="label">📅 Start</div>
+                                    <div class="value">${formatDate(startDate)}</div>
+                                </div>
+                                <div class="date-block">
+                                    <div class="label">📅 End</div>
+                                    <div class="value">${formatDate(endDate)}</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn-delete" data-id="${id}">🗑️ Delete Booking</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            grid.innerHTML = html;
+            countBadge.textContent = `${bookings.length} booking${bookings.length > 1 ? 's' : ''}`;
+
+            // ─── DELETE EVENTS ──────────────────────────────────────
+            document.querySelectorAll('.btn-delete').forEach((btn) => {
+                btn.addEventListener('click', async (e) => {
+                    const docId = btn.dataset.id;
+                    if (!docId) return;
+                    if (!confirm(`Delete booking ${docId.slice(0, 12)}… ?`)) return;
+
+                    btn.disabled = true;
+                    btn.textContent = '⏳ Deleting…';
+
+                    try {
+                        await deleteDoc(doc(db, 'Bookings', docId));
+                        showToast(`✅ Booking ${docId.slice(0, 12)}… deleted`, 'success');
+                        const card = btn.closest('.booking-card');
+                        if (card) {
+                            card.style.transition = 'all 0.25s ease';
+                            card.style.transform = 'scale(0.94)';
+                            card.style.opacity = '0';
+                            setTimeout(() => {
+                                card.remove();
+                                const remaining = document.querySelectorAll('.booking-card').length;
+                                countBadge.textContent = `${remaining} booking${remaining !== 1 ? 's' : ''}`;
+                                if (remaining === 0) renderBookings([]);
+                            }, 250);
+                        }
+                    } catch (err) {
+                        showToast(`❌ ${err.message}`, 'error');
+                        btn.disabled = false;
+                        btn.textContent = '🗑️ Delete Booking';
+                    }
+                });
+            });
+        }
+
+        // ─── FETCH ──────────────────────────────────────────────────
+        async function fetchBookings() {
+            try {
+                const colRef = collection(db, 'Bookings');
+                const snapshot = await getDocs(colRef);
+                if (snapshot.empty) { renderBookings([]); return; }
+
+                const bookings = [];
+                snapshot.forEach((docSnap) => {
+                    bookings.push({ id: docSnap.id, data: docSnap.data() });
+                });
+                bookings.sort((a, b) => {
+                    const da = a.data.startDate || '';
+                    const db_ = b.data.startDate || '';
+                    if (da > db_) return -1;
+                    if (da < db_) return 1;
+                    return 0;
+                });
+                renderBookings(bookings);
+            } catch (err) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <span class="big-icon">⚠️</span>
+                        <p style="font-weight:600; color:#DC2626;">Failed to load</p>
+                        <p style="font-size:0.85rem;">${err.message}</p>
+                    </div>
+                `;
+                showToast(`❌ ${err.message}`, 'error');
+            }
+        }
+
+        refreshBtn.addEventListener('click', () => {
+            refreshBtn.textContent = '⟳ Loading…';
+            refreshBtn.disabled = true;
+            fetchBookings().finally(() => {
+                refreshBtn.textContent = '⟳ Refresh';
+                refreshBtn.disabled = false;
+            });
+        });
+
+        fetchBookings();
+        setInterval(fetchBookings, 60000);
+    </script>
+
+</body>
+</html>

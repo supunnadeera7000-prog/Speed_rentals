@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Car Rental | Logout</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #eef2f7 0%, #dfe6ed 100%);
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1.5rem;
+        }
+
+        .logout-container {
+            max-width: 500px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .logout-card {
+            background: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.2), 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, rgb(33, 150, 243) 0%, rgb(25, 118, 210) 100%);
+            padding: 2rem 1.5rem;
+        }
+
+        .card-header .icon {
+            font-size: 4rem;
+            background: rgba(255,255,255,0.2);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem auto;
+        }
+
+        .card-header h2 {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .card-header p {
+            color: rgba(255,255,255,0.9);
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .card-body {
+            padding: 2rem 1.8rem;
+        }
+
+        .user-info {
+            background: #f8fafd;
+            border-radius: 1.2rem;
+            padding: 1.2rem;
+            margin-bottom: 1.8rem;
+            border: 1px solid #eef2f8;
+        }
+
+        .user-avatar {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, rgb(33,150,243), rgb(25,118,210));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin: 0 auto 0.8rem auto;
+        }
+
+        .user-name {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #0a2f44;
+        }
+
+        .user-email {
+            font-size: 0.8rem;
+            color: #6f8faa;
+            margin-top: 0.2rem;
+        }
+
+        .warning-text {
+            color: #dc4c3a;
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+            background: rgba(220,53,69,0.08);
+            padding: 0.8rem;
+            border-radius: 1rem;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-logout {
+            flex: 1;
+            background: #dc4c3a;
+            border: none;
+            padding: 0.9rem;
+            border-radius: 3rem;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: default;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(220,53,69,0.3);
+
+        }
+
+         .update-btn {
+            background: rgb(33, 150, 243);
+            border: none;
+            color: white;
+            font-weight: 600;
+            font-size: 0.75rem;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            white-space: nowrap;
+            box-shadow: 0 2px 5px rgba(33, 150, 243, 0.25);
+        }
+
+        .btn-cancel {
+            flex: 1;
+            background: #eef2f7;
+            border: 1px solid #dce5ef;
+            padding: 0.9rem;
+            border-radius: 3rem;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #2c5a7a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: default;
+            transition: all 0.2s;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.7rem;
+            color: #89aacb;
+        }
+
+        @media (max-width: 550px) {
+            body {
+                padding: 1rem;
+            }
+            .card-header h2 {
+                font-size: 1.4rem;
+            }
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========== MENU BAR (ON TOP) ========= -->
+<div style="background:rgba(10,14,23,0.95); backdrop-filter:blur(12px); border-bottom:1px solid rgba(33,150,243,0.4); padding:0.75rem 2rem; position:fixed; top:0; left:0; right:0; z-index:100;">
+    <div style="max-width:1400px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+        
+        <!-- Logo Area -->
+        <div>
+            <h1 style="font-size:1.5rem; background:linear-gradient(135deg,#c0ffb0,#4cd964); background-clip:text; -webkit-background-clip:text; color:transparent; letter-spacing:-0.5px; margin:0;">🚗 CAR RENTAL</h1>
+            <p style="font-size:0.7rem; color:#7f8fa4; letter-spacing:1px; margin:0;">Full Control · Fleet Management</p>
+        </div>
+        
+        <!-- Menu Links -->
+      <div style="display:flex; flex-wrap:wrap; gap:0.25rem; background:#0f161f; padding:0.3rem 0.6rem; border-radius:60px; border:1px solid #2a3348;">
+                <a href="lg.html" style="color:#b9c7dd; text-decoration:none; padding:8px 20px; border-radius:40px; font-weight:600; font-size:0.85rem; transition:0.2s; cursor:pointer;"> ADD CAR</a>
+                <a href="price.html" style="color:#b9c7dd; text-decoration:none; padding:8px 20px; border-radius:40px; font-weight:600; font-size:0.85rem; transition:0.2s; cursor:pointer;"> PRICES</a>
+                <a href="carlist.html" style="color:#b9c7dd; text-decoration:none; padding:8px 20px; border-radius:40px; font-weight:600; font-size:0.85rem; transition:0.2s; cursor:pointer;"> CAR LIST</a>
+                <a href="booking.html" style="color:#b9c7dd; text-decoration:none; padding:8px 20px; border-radius:40px; font-weight:600; font-size:0.85rem; transition:0.2s; cursor:pointer;"> BOOKING</a>
+                <a  href="user.html" style="color:#b9c7dd; text-decoration:none; padding:8px 20px; border-radius:40px; font-weight:600; font-size:0.85rem; transition:0.2s; cursor:pointer;"> USERS </a>
+                <a href="Untitled-1.html" style="color:#b9c7dd; text-decoration:none; padding:8px 20px; border-radius:40px; font-weight:600; font-size:0.85rem; transition:0.2s; cursor:pointer;"> LOGIN OUT</a>
+            </div>
+        
+        
+        <!-- Right Info -->
+        
+    </div>
+</div>
+
+<!-- Main Logout Container (with top padding for fixed menu bar) -->
+<div style="padding-top: 85px;">
+    <div class="logout-container">
+        <div class="logout-card">
+            <div class="card-header">
+                <div class="icon">
+                    🚪
+                </div>
+                <h2>CAR RENTAL</h2>
+                
+            </div>
+
+            <div class="card-body">
+                <!-- Logged In User Info -->
+                <div class="user-info">
+                    <div class="user-avatar">
+                        AD
+                    </div>
+                    <div class="user-name">Admin</div>
+                    
+                </div>
+
+              
+
+                <div class="button-group">
+                    
+                         <button class="update-btn" onclick="alert('Sedan updated: Down Payment & 1km price saved (demo)')"> 🚪 Yes, Logout</button>
+                       
+                    
+                    
+                </div>
+            </div>
+        </div>
+
+       
+    </div>
+</div>
+
+</body>
+</html>
